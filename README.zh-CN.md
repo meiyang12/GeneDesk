@@ -6,10 +6,12 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="docs/中文使用手册.md">中文图文教程</a> · <a href="docs/English.md">英文教程</a> · <a href="#ai">大模型 API 配置</a></p>
 
-<p align="center"><strong>Windows x64 · 1.2.1 Beta 1</strong><br>
-<a href="https://github.com/meiyang12/GeneDesk/releases/download/v1.2.1-beta.1-auto/GeneDesk-1.2.1-beta.1-Windows-x64-GPL-External-Auto-Setup.exe"><strong>下载安装版</strong>（275 MB）</a> ·
-<a href="https://github.com/meiyang12/GeneDesk/releases/download/v1.2.1-beta.1-auto/GeneDesk-1.2.1-beta.1-Windows-x64-GPL-External-Auto-Portable.zip"><strong>下载免安装版</strong>（278 MB）</a> ·
-<a href="https://github.com/meiyang12/GeneDesk/releases/tag/v1.2.1-beta.1-auto">发布说明</a></p>
+<p align="center"><strong>Windows x64 · 1.2.1 Beta 1 · 公测反馈版</strong><br>
+<a href="https://github.com/meiyang12/GeneDesk/releases/download/v1.2.1-beta.1-feedback/GeneDesk-1.2.1-beta.1-Windows-x64-GPL-External-Auto-Feedback-Setup.exe"><strong>下载安装版</strong>（275 MB）</a> ·
+<a href="https://github.com/meiyang12/GeneDesk/releases/download/v1.2.1-beta.1-feedback/GeneDesk-1.2.1-beta.1-Windows-x64-GPL-External-Auto-Feedback-Portable.zip"><strong>下载免安装版</strong>（278 MB）</a> ·
+<a href="https://github.com/meiyang12/GeneDesk/releases/tag/v1.2.1-beta.1-feedback">发布说明</a></p>
+
+**[填写公测问卷 · 无需登录](https://meiyang12.github.io/GeneDesk/feedback/#zh)**　·　[反馈方式与隐私](#feedback)　·　[版本记录](CHANGELOG.md)
 
 [基因档案](#gene) · [多组学关联](#links) · [科研助手](#copilot) · [实验统计](#statistics) · [绘图工作台](#plots)
 
@@ -74,6 +76,18 @@
 | 先看样本质量 | 再核对比较方向并筛选基因 |
 |---|---|
 | ![质量控制](docs/images/zh/07-qc.png) | ![差异分析](docs/images/zh/10-results.png) |
+
+<a id="feedback"></a>
+## 反馈与帮助
+
+**第一次使用？** 点软件右上角的 **反馈**，或[打开中文问卷](https://meiyang12.github.io/GeneDesk/feedback/#zh)。只需选反馈类型，其余问题可跳过。旧版没有此按钮，也能用网页问卷。
+
+1. 用虚构示例描述哪一步卡住了，点击 **预览反馈**。
+2. 核对内容，点击 **打开邮件草稿**，在邮箱里点发送。使用 QQ 等网页邮箱时，点 **复制正文**，发至 **1300029952@qq.com**。
+
+问卷用于改进产品，不自动提交、不附带项目或日志。邮件会显示发件人地址。请勿提供密钥、个人信息、样本名、研究数据、路径或原始日志。网页由 GitHub Pages 托管，填写内容在本地生成。
+
+愿意公开讨论？[报告故障、统计问题或建议](https://github.com/meiyang12/GeneDesk/issues/new/choose) · [提问与交流](https://github.com/meiyang12/GeneDesk/discussions)。公开发帖需要 GitHub 账号。
 
 <a id="ai"></a>
 ## 智能科研助手与大模型 API（可选）

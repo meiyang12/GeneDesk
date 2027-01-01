@@ -6,10 +6,12 @@ Start with a spreadsheet. No coding or AI subscription required.</p>
 
 <p align="center"><a href="README.zh-CN.md">中文介绍</a> · <a href="docs/中文使用手册.md">中文图文教程</a> · <a href="docs/English.md">English tutorial</a> · <a href="#ai">AI &amp; API setup</a></p>
 
-<p align="center"><strong>Windows x64 · 1.2.1 Beta 1</strong><br>
-<a href="https://github.com/meiyang12/GeneDesk/releases/download/v1.2.1-beta.1-auto/GeneDesk-1.2.1-beta.1-Windows-x64-GPL-External-Auto-Setup.exe"><strong>Download installer</strong> (275 MB)</a> &nbsp; · &nbsp;
-<a href="https://github.com/meiyang12/GeneDesk/releases/download/v1.2.1-beta.1-auto/GeneDesk-1.2.1-beta.1-Windows-x64-GPL-External-Auto-Portable.zip"><strong>Download portable ZIP</strong> (278 MB)</a> &nbsp; · &nbsp;
-<a href="https://github.com/meiyang12/GeneDesk/releases/tag/v1.2.1-beta.1-auto">Release notes</a></p>
+<p align="center"><strong>Windows x64 · 1.2.1 Beta 1 · Feedback edition</strong><br>
+<a href="https://github.com/meiyang12/GeneDesk/releases/download/v1.2.1-beta.1-feedback/GeneDesk-1.2.1-beta.1-Windows-x64-GPL-External-Auto-Feedback-Setup.exe"><strong>Download installer</strong> (275 MB)</a> &nbsp; · &nbsp;
+<a href="https://github.com/meiyang12/GeneDesk/releases/download/v1.2.1-beta.1-feedback/GeneDesk-1.2.1-beta.1-Windows-x64-GPL-External-Auto-Feedback-Portable.zip"><strong>Download portable ZIP</strong> (278 MB)</a> &nbsp; · &nbsp;
+<a href="https://github.com/meiyang12/GeneDesk/releases/tag/v1.2.1-beta.1-feedback">Release notes</a></p>
+
+**[Give feedback · No sign-in](https://meiyang12.github.io/GeneDesk/feedback/)** · [Support & privacy](#feedback) · [Changelog](CHANGELOG.md)
 
 [Gene dossier](#gene) · [Multi-omics](#links) · [Copilot](#copilot) · [Statistics](#statistics) · [Plot studio](#plots)
 
@@ -75,6 +77,18 @@ Compare **Treated vs Control** with four samples per group. Of 1,000 input genes
 |---|---|
 | ![Quality control](docs/images/en/07-qc.png) | ![Differential analysis](docs/images/en/10-results.png) |
 
+<a id="feedback"></a>
+## Feedback & support
+
+**New to GitHub?** Choose **Feedback** at the top right in GeneDesk or [open the one-minute survey](https://meiyang12.github.io/GeneDesk/feedback/). Only the feedback type is required. Use the web survey if your older build has no Feedback button.
+
+1. Describe where you got stuck with a made-up example. Choose **Preview feedback**.
+2. Review the text, choose **Open email draft** and send it in your mail app. For webmail, **Copy text** and email **1300029952@qq.com**.
+
+For product improvement only. The GitHub Pages form prepares text locally. It does not submit answers automatically or attach projects or logs. Email reveals your sender address. Omit keys, personal details, sample names, research data, paths and raw logs.
+
+Prefer a public conversation? [Report a bug, scientific concern or suggestion](https://github.com/meiyang12/GeneDesk/issues/new/choose) · [Ask the community](https://github.com/meiyang12/GeneDesk/discussions). Posting publicly requires GitHub.
+
 <a id="ai"></a>
 ## Optional AI assistant · bring your own API key
 
@@ -98,8 +112,8 @@ On first launch, GeneDesk downloads missing BLAST+ 2.17.0 from NCBI (~143 MB) in
 
 ## Verify · SHA-256
 
-- Setup.exe: `deee9bbd017656a1b1354166edc26ecad7253be2bc5d0f50e0862f59e5821546`
-- Portable.zip: `e72870af511285f169ddc2f01e718f6628d52f681842f9b1d0d01b0628ce8490`
+- Setup.exe: `22e75b66c3d5fba51f7f603989ae1bf95d7c14795c4a27b8beae2343a5206f75`
+- Portable.zip: `1b6ff4cfad46de9e586cd2eaba6124d98365d2a8033bf7fe278bfb63a8fb91cd`
 
 ## Source and license
 
