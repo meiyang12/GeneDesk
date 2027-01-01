@@ -1,33 +1,68 @@
-# GeneDesk
+<p align="center"><img src="docs/images/GeneDesk.png" width="88" height="88" alt="GeneDesk"></p>
+<h1 align="center">GeneDesk</h1>
+<p align="center"><strong>A gene-centric desktop workspace for experimental biologists</strong><br>
+Connect expression data, genome annotations and experimental evidence across projects.<br>
+Start with a spreadsheet. No coding or AI subscription required.</p>
 
-**1.2.1 Beta 1 · Windows x64**　|　[中文使用手册](docs/中文使用手册.md)　·　[English tutorial](docs/English.md)　·　[Releases](https://github.com/meiyang12/GeneDesk/releases/tag/v1.2.1-beta.1-auto)
+<p align="center"><a href="README.zh-CN.md">中文介绍</a> · <a href="docs/中文使用手册.md">中文图文教程</a> · <a href="docs/English.md">English tutorial</a> · <a href="#ai">AI &amp; API setup</a></p>
 
-Start with a spreadsheet and follow a gene from raw counts to an exportable figure. No coding or AI account required.  
-从一张计数表开始，核对样本、筛选差异基因、绘图并导出报告。无需编程或 AI 账号。
+<p align="center"><strong>Windows x64 · 1.2.1 Beta 1</strong><br>
+<a href="https://github.com/meiyang12/GeneDesk/releases/download/v1.2.1-beta.1-auto/GeneDesk-1.2.1-beta.1-Windows-x64-GPL-External-Auto-Setup.exe"><strong>Download installer</strong> (275 MB)</a> &nbsp; · &nbsp;
+<a href="https://github.com/meiyang12/GeneDesk/releases/download/v1.2.1-beta.1-auto/GeneDesk-1.2.1-beta.1-Windows-x64-GPL-External-Auto-Portable.zip"><strong>Download portable ZIP</strong> (278 MB)</a> &nbsp; · &nbsp;
+<a href="https://github.com/meiyang12/GeneDesk/releases/tag/v1.2.1-beta.1-auto">Release notes</a></p>
 
-## Download · 下载
+![GeneDesk expression comparison for three selected genes across eight synthetic samples](docs/images/en/17-chosen.png)
 
-| Choose one / 二选一 | How to start / 使用方式 |
+## What can I do with GeneDesk?
+
+Suppose a gene responds to a treatment. Does the same pattern appear in your time course? Which transcript did you measure? Can you trace the significance mark on your figure back to the comparison that produced it?
+
+GeneDesk keeps those questions connected. Start with an Excel table from a sequencing provider, add a reference genome later, and revisit the same gene as new experiments arrive.
+
+| Your question | What to open |
 |---|---|
-| [Windows Setup · 安装版 · 275 MB](https://github.com/meiyang12/GeneDesk/releases/download/v1.2.1-beta.1-auto/GeneDesk-1.2.1-beta.1-Windows-x64-GPL-External-Auto-Setup.exe) | Install to an empty folder. 安装到空目录，打开 GeneDesk。 |
-| [Portable ZIP · 免安装版 · 278 MB](https://github.com/meiyang12/GeneDesk/releases/download/v1.2.1-beta.1-auto/GeneDesk-1.2.1-beta.1-Windows-x64-GPL-External-Auto-Portable.zip) | Extract all files, then run GeneDesk.exe. 完整解压后打开 GeneDesk.exe。 |
+| Which files should I use? | **Project import** distinguishes raw counts, normalized expression and differential results. Review sample groups, units and possible duplicates before saving. |
+| Which genes changed? | **Differential analysis** checks the design and sample quality, then runs PyDESeq2 on raw counts. Inspect the volcano plot and result table together to select candidates. |
+| What else supports this gene? | **Gene dossier** brings together transcripts, expression, differential results and molecular associations across projects. Check which links come from annotation, experiments or prediction. |
+| Can I check the result? | **Evidence records** connect results to source tables, row numbers, parameters and SHA-256 fingerprints. A file match verifies provenance, not biological validity. |
+| How do I follow up? | **JBrowse 2, Primer3 and BLAST+** connect genome coordinates, primer design and specificity checks. Compare qPCR results with RNA-seq and export figures and reports. |
 
-Requires WebView2 and Microsoft Visual C++ x64 v14 (14.44+). Unsigned beta. Back up before upgrading.  
-需已有 WebView2 与微软 VC++ x64 v14（14.44+）。测试版未签名，升级前请备份。不要下载 GitHub 自动生成的 Source code 作为安装包。
+## Try a real workflow with synthetic data
 
-**First launch / 首次启动** — GeneDesk checks for BLAST+ 2.17.0 and automatically fetches missing files from NCBI (~143 MB). Use Pause, Retry or Import archive in the status bar. No project data is sent by this download.  
-后台自动从 NCBI 准备 BLAST+，可直接开始导表。网络慢时，暂停并导入[官方原包](https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.17.0/ncbi-blast-2.17.0+-x64-win64.tar.gz)。软件包本身不含 BLAST+ 程序。
+[Download the practice table](https://raw.githubusercontent.com/meiyang12/GeneDesk/main/docs/examples/demo_counts.tsv) · [Follow the illustrated tutorial](docs/English.md)
 
-## Try it · 跟着做
+Compare **Treated vs Control** with four samples per group. Of 1,000 input genes, 996 passed filtering. At adjusted P < 0.05, 127 met the statistical cutoff. Requiring an absolute log₂ fold change of at least 1 leaves **118 genes: 60 higher and 58 lower** in Treated. The four filtered genes are not evidence of no change.
 
-[Download synthetic counts / 下载合成练习表](https://raw.githubusercontent.com/meiyang12/GeneDesk/main/docs/examples/demo_counts.tsv) → [中文教程](docs/中文使用手册.md) · [English guide](docs/English.md)
+| Check sample quality | Review the contrast and select genes |
+|---|---|
+| ![Quality control](docs/images/en/07-qc.png) | ![Differential analysis](docs/images/en/10-results.png) |
 
-![GeneDesk — three synthetic genes across eight samples](docs/images/en/17-chosen.png)
+<a id="ai"></a>
+## Optional AI assistant · bring your own API key
+
+Press **Alt+J** to open Copilot. Ask a question about the active project, gene or selection. Review the proposed dataset, comparison and thresholds before running the analysis locally. Model commentary is shown separately from the computed result.
+
+> “Why do I see 127 significant genes but only 118 selected? Which cutoff changed the list?”
+
+- **Local only** — no key needed. Use the analysis tools without sending a summary to a model.
+- **Local + model** — choose **DeepSeek**, **Qwen** (Beijing or Singapore) or **OpenAI** to help interpret results. Check the proposed summary before approving a network request. Copilot does not send the raw expression matrix for interpretation.
+- **DeepSeek-assisted import** — optionally review suggested tables and describe your experimental design in everyday language. Check the masked information before sharing, and confirm sample assignments before importing. This workflow is specific to DeepSeek.
+
+**Windows setup:** Open **Settings & diagnostics → Models**. Choose the provider, check the model name and enter your own API key without the `Bearer` prefix. Select **Test connection → Connect & test**, then **Save & enable**. Testing alone does not save the key. In Copilot, choose **Local + model**.
+
+Provider charges may apply, including for a connection test. Follow your lab’s data policy. Never paste keys into chat, screenshots or GitHub issues. Check model interpretations against the linked local results.
+
+## Install and run
+
+Choose **one** Windows download above. Install into an empty directory or extract the entire ZIP and open **GeneDesk.exe**. The Windows packages require WebView2 and Microsoft Visual C++ x64 v14 (14.44+). This beta is unsigned. Back up research data before upgrading.
+
+On first launch, GeneDesk downloads missing BLAST+ 2.17.0 from NCBI (~143 MB) in the background. You can import tables while it runs. Pause, retry or import the [official archive](https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.17.0/ncbi-blast-2.17.0+-x64-win64.tar.gz) without unpacking it. This download does not send project data.
 
 ## Verify · SHA-256
 
 - Setup.exe: `deee9bbd017656a1b1354166edc26ecad7253be2bc5d0f50e0862f59e5821546`
 - Portable.zip: `e72870af511285f169ddc2f01e718f6628d52f681842f9b1d0d01b0628ce8490`
 
-GeneDesk's own code © Yang Mei, GPL-3.0-or-later. Both distributions include the application source in `Sources/GeneDesk-source.zip`, licence texts and third-party notices. This repository hosts the tutorials; GitHub’s automatic source archives are snapshots of the documentation.  
-自有源码随两种软件包提供，第三方组件各依其许可。请勿在公开 Issue 中附上私人数据、API Key 或未经检查的日志。
+## Source and license
+
+GeneDesk application code © Yang Mei · GPL-3.0-or-later. Both Windows packages include **Sources/GeneDesk-source.zip**, license texts and third-party notices. Third-party components retain their respective licenses. GitHub’s automatic “Source code” archives contain this documentation repository, not the application.
