@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>GeneDesk · Beta feedback / 公测反馈</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#203843;font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:3vh auto;padding:22px 5%;background:white;border-top:4px solid #0a696d}
+header,.cfg-actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+header{justify-content:space-between;color:#0a5862}a{color:#07616d}button{cursor:pointer;border:1px solid #bacace;background:white;color:#124953;padding:8px 14px;border-radius:5px;font:inherit}
+.primary{background:#075c62;color:white}p{color:#415864;font-size:14px}label{display:grid;gap:5px;font-size:14px;margin-bottom:14px}textarea,select{padding:9px;width:100%;font:inherit;color:inherit;background:white;border:1px solid #879ea6;border-radius:4px}
+.gd-pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:0 14px} [role=status]{color:#953a0d}h2{margin-bottom:4px}footer{border-top:1px solid #d7e0e3;padding-top:12px;font-size:14px}
+@media(min-width:650px){main{padding:26px 38px}}
+</style>
+<main><header><strong>GeneDesk · 1.2.1 Beta 1</strong><button id="lang">中文</button></header>
+<div id="app"></div><noscript>Enable JavaScript or email / 请启用脚本或发邮件至 1300029952@qq.com</noscript>
+<footer><a href="https://github.com/meiyang12/GeneDesk" rel="noreferrer">GeneDesk · GitHub</a></footer></main>
+<script>
+// GeneDesk 1.2.1 Beta 1 · feedback edition. No telemetry, storage or app data.
+function survey(root,zh=false){
+ const t=(cn,en)=>zh?cn:en, email='1300029952@qq.com';
+ const field=(id,title,items)=>'<label>'+title+'<select name="'+id+'">'+items.map((a,i)=>'<option value="'+(i||'')+'">'+a+'</option>').join('')+'</select></label>';
+ const pick=t('请选择','Select…'),optional=t('可跳过','Optional');
+ root.innerHTML='<h2>'+t('公测反馈','Beta feedback')+'</h2><p>'+t('约 1 分钟 · 无需 GitHub 账号。只填写你愿意通过邮件分享的内容。','About one minute · No GitHub account needed. Include only what you want to share by email.')+'</p>'+
+ '<form autocomplete="off"><div class="gd-pairs">'+
+ field('topic',t('反馈类型','Feedback type'),[pick,...(zh?['使用体验','安装或启动','软件故障','统计或科学问题','功能建议']:['Usability','Installation or startup','Bug','Scientific or statistical concern','Feature request'])])+
+ field('task',t('正在做什么？','What were you doing?'),[optional,...(zh?['安装或更新','导入与实验设计','查看基因或多组学','统计分析','使用科研助手','绘图或导出','其他']:['Installation or update','Import and design','Genes or multi-omics','Statistics','Copilot','Plotting or export','Other'])])+
+ field('outcome',t('能否完成任务？','Could you finish?'),[optional,...(zh?['独立完成','获得帮助后完成','被卡住了','尚未尝试']:['On my own','With help','I got stuck','Not tried'])])+
+ field('ease',t('操作难度','Ease of use'),[optional,...(zh?['1 · 非常困难','2 · 困难','3 · 一般','4 · 容易','5 · 非常容易']:['1 · Very difficult','2 · Difficult','3 · Neutral','4 · Easy','5 · Very easy'])])+
+ '</div><label>'+t('哪一步最值得改进？（选填，最多 300 字）','What would you improve? (Optional, up to 300 characters)')+
+ '<textarea name="note" rows="3" maxlength="300" spellcheck="false" placeholder="'+t('用模拟例子说明操作、期望和实际结果。','Describe the steps, expected result and actual result using a made-up example.')+'"></textarea></label>'+
+ '<p>'+t('请勿填写研究数据、个人信息、样本名、文件路径、日志或密钥。仅用于改进产品。不会自动发送；邮件会显示发件地址。','Do not include research data, personal details, sample names, paths, logs or keys. For product improvement only. Nothing is sent automatically. Email reveals your sender address.')+'</p>'+
+ '<div class="cfg-actions"><button class="primary" type="submit">'+t('预览反馈','Preview feedback')+'</button> <button class="soft" type="reset">'+t('清空','Clear')+'</button></div></form>'+
+ '<p role="status"></p><section hidden><label>'+t('发送前请核对 · 尚未发送','Review before sending · Not sent')+'<textarea rows="6" readonly></textarea></label>'+
+ '<div class="cfg-actions"><a rel="noreferrer">'+t('打开邮件草稿','Open email draft')+'</a> <button class="soft" type="button">'+t('复制正文','Copy text')+'</button></div></section>'+
+ '<p>'+t('没有邮件客户端？把预览文字粘贴到网页邮箱，发送至 ','No email app? Paste the preview into webmail and send to ')+email+'</p>';
+ const form=root.querySelector('form'),msg=root.querySelector('[role=status]'),panel=root.querySelector('section'),preview=panel.querySelector('textarea'),link=panel.querySelector('a');
+ function clear(){panel.hidden=true;preview.value='';link.removeAttribute('href');msg.textContent=''}
+ form.oninput=form.onreset=clear;
+ form.onsubmit=ev=>{
+  ev.preventDefault();clear();
+  if(!form.elements.topic.value){msg.textContent=t('请选择反馈类型。','Select a feedback type.');form.elements.topic.focus();return}
+  const note=form.elements.note.value.trim();
+  if(/sk-[\w-]{8,}|github_pat_|gh[pousr]_|bearer\s+\S+|api[_ -]?key\s*[:=]|[A-Z]:[\\/]|\/home\/|\/Users\/|\S+@\S+\.\S+/i.test(note)){
+   msg.textContent=t('可能含有密钥、邮箱或路径，请删去再预览。','Possible key, address or file path. Remove it before previewing.');return}
+  const parts=['GeneDesk · 1.2.1 Beta 1'];
+  for(const s of form.querySelectorAll('select'))if(s.value)parts.push(s.parentNode.firstChild.textContent+': '+s.selectedOptions[0].textContent);
+  if(note)parts.push(note);
+  preview.value=parts.join('\n');
+  link.href='mailto:'+email+'?subject=GeneDesk%20Beta%20Feedback&body='+encodeURIComponent(preview.value);
+  panel.hidden=false;preview.focus();panel.scrollIntoView({block:'nearest'});
+ };
+ panel.querySelector('button').onclick=async()=>{
+  try{await navigator.clipboard.writeText(preview.value);msg.textContent=t('已复制，未发送。','Copied, not sent.')}
+  catch{preview.select();msg.textContent=t('请按 Ctrl+C 复制。','Press Ctrl+C to copy.')}
+ };
+}
+function show(zh){
+ const app=document.getElementById('app'),lang=document.getElementById('lang');
+ const fields=Array.from(app.querySelectorAll('form select, form textarea')).map(x=>x.value);
+ document.documentElement.lang=zh?'zh-CN':'en';
+ survey(app,zh);
+ app.querySelectorAll('form select, form textarea').forEach((x,i)=>x.value=fields[i]||'');
+ lang.textContent=zh?'English':'中文';lang.onclick=()=>show(!zh)
+}
+show(location.hash==='#zh')
+</script></html>

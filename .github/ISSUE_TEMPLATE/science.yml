@@ -1,0 +1,31 @@
+name: "Scientific concern / 统计与科学问题"
+description: "Design, units, comparison direction and thresholds using synthetic values / 用模拟值说明设计、单位、比较方向和阈值"
+title: "[science] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public / 公开可见** · Do not post data, keys, logs, screenshots or identifiable details. 请勿上传研究数据、密钥、日志、截图或个人信息。
+        [Email feedback instead / 改用邮件反馈](https://meiyang12.github.io/GeneDesk/feedback/)
+  - type: input
+    id: version
+    attributes:
+      label: "GeneDesk version / 版本（选填）"
+  - type: textarea
+    id: description
+    attributes:
+      label: "What happened or what do you need? / 问题或需求"
+      description: "Design, units, comparison direction and thresholds using synthetic values / 用模拟值说明设计、单位、比较方向和阈值"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected outcome / 预期结果"
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "Privacy / 隐私"
+      options:
+        - label: "I checked this is safe to publish. / 我确认以上内容可公开。"
+          required: true

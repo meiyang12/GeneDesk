@@ -1,0 +1,31 @@
+name: "Suggestion / 功能建议"
+description: "What are you trying to achieve? / 想解决什么实际问题？"
+title: "[idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public / 公开可见** · Do not post data, keys, logs, screenshots or identifiable details. 请勿上传研究数据、密钥、日志、截图或个人信息。
+        [Email feedback instead / 改用邮件反馈](https://meiyang12.github.io/GeneDesk/feedback/)
+  - type: input
+    id: version
+    attributes:
+      label: "GeneDesk version / 版本（选填）"
+  - type: textarea
+    id: description
+    attributes:
+      label: "What happened or what do you need? / 问题或需求"
+      description: "What are you trying to achieve? / 想解决什么实际问题？"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected outcome / 预期结果"
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "Privacy / 隐私"
+      options:
+        - label: "I checked this is safe to publish. / 我确认以上内容可公开。"
+          required: true
