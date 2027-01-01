@@ -11,13 +11,49 @@ Start with a spreadsheet. No coding or AI subscription required.</p>
 <a href="https://github.com/meiyang12/GeneDesk/releases/download/v1.2.1-beta.1-auto/GeneDesk-1.2.1-beta.1-Windows-x64-GPL-External-Auto-Portable.zip"><strong>Download portable ZIP</strong> (278 MB)</a> &nbsp; · &nbsp;
 <a href="https://github.com/meiyang12/GeneDesk/releases/tag/v1.2.1-beta.1-auto">Release notes</a></p>
 
-![GeneDesk expression comparison for three selected genes across eight synthetic samples](docs/images/en/17-chosen.png)
+[Gene dossier](#gene) · [Multi-omics](#links) · [Copilot](#copilot) · [Statistics](#statistics) · [Plot studio](#plots)
 
-## What can I do with GeneDesk?
+![Volcano plot with selected genes linked to the results table](docs/images/en/15-label.png)
 
-Suppose a gene responds to a treatment. Does the same pattern appear in your time course? Which transcript did you measure? Can you trace the significance mark on your figure back to the comparison that produced it?
+*One study, three selected genes.* Follow **Demo0001** from the volcano plot to its individual samples and molecular links. All screenshots show GeneDesk running on synthetic data. The statistics example uses a separate continuous measurement.
 
-GeneDesk keeps those questions connected. Start with an Excel table from a sequencing provider, add a reference genome later, and revisit the same gene as new experiments arrive.
+<a id="gene"></a>
+## 01 · Gene dossier
+
+**Is the group difference consistent across samples?** Each dot is a sample; the bars show group means with standard deviations. Inspect the source table before interpreting a difference. These are raw counts, not a statistical test.
+
+![Demo0001 expression, individual samples and the project evidence table](docs/images/en/gene.png)
+
+<a id="links"></a>
+## 02 · Multi-omics evidence
+
+**What connects this gene to a transcript, protein or miRNA?** Select a link to see its evidence class, source file and row. Blue marks imported annotations; orange marks predictions. The nine example links illustrate how to read the map, not confirmed regulatory relationships.
+
+![Molecular map showing annotation and prediction links with source row details](docs/images/en/multi.png)
+
+<a id="copilot"></a>
+## 03 · Research Copilot
+
+**Ask about the gene you are looking at.** The side panel shows the active project, gene and a local result labeled **[R1]**. Compare its numbers with the chart beside it. This example runs without a cloud model. [Connect DeepSeek, Qwen or OpenAI](#ai) for optional interpretation.
+
+![Local Copilot response alongside the same gene’s expression chart](docs/images/en/assistant.png)
+
+<a id="statistics"></a>
+## 04 · Experimental statistics
+
+**Which groups differ?** A separate Excel example has eight independent measurements per group. Welch’s ANOVA tests the overall difference; Games–Howell compares pairs. Groups with no shared letter differ at adjusted P < 0.05. Sharing a letter does not establish equivalence.
+
+![Welch’s ANOVA and Games–Howell results with individual observations, means, SD and comparison letters](docs/images/en/test-result.png)
+
+<a id="plots"></a>
+## 05 · Plot studio
+
+**Keep the same selection when changing views.** The three genes marked on the volcano plot above are now shown across eight samples. Check the heatmap scale before comparing colors. Export the figure as SVG or PDF, or send it to a multi-panel layout.
+
+![Heatmap of the three selected genes in the plot studio](docs/images/en/17-chosen.png)
+
+<details>
+<summary><strong>Explore more tools: import, analysis, provenance and experimental follow-up</strong></summary>
 
 | Your question | What to open |
 |---|---|
@@ -26,6 +62,8 @@ GeneDesk keeps those questions connected. Start with an Excel table from a seque
 | What else supports this gene? | **Gene dossier** brings together transcripts, expression, differential results and molecular associations across projects. Check which links come from annotation, experiments or prediction. |
 | Can I check the result? | **Evidence records** connect results to source tables, row numbers, parameters and SHA-256 fingerprints. A file match verifies provenance, not biological validity. |
 | How do I follow up? | **JBrowse 2, Primer3 and BLAST+** connect genome coordinates, primer design and specificity checks. Compare qPCR results with RNA-seq and export figures and reports. |
+
+</details>
 
 ## Try a real workflow with synthetic data
 
